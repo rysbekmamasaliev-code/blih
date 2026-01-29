@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Nexus | Футуристичный веб-портал</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@300;400;700;900&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="preloader">
+        <div class="preloader-content">
+            <div class="quantum-loader">
+                <div class="quantum-dot"></div>
+                <div class="quantum-dot"></div>
+                <div class="quantum-dot"></div>
+                <div class="quantum-dot"></div>
+            </div>
+            <div class="preloader-text">
+                <span class="loading-text">ИНИЦИАЛИЗАЦИЯ СИСТЕМ</span>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <span class="loading-percent">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Космический фон с частицами -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="nebula-overlay"></div>
+    
+    <!-- Анимированные элементы фона -->
+    <div class="floating-elements">
+        <div class="orbit-ring orbit-1"></div>
+        <div class="orbit-ring orbit-2"></div>
+        <div class="orbit-ring orbit-3"></div>
+        <div class="hologram-grid"></div>
+        <div class="energy-pulse"></div>
+        <div class="data-stream"></div>
+    </div>
+
+    <!-- Основной контейнер -->
+    <div class="main-container">
+        <!-- ГЛАВНОЕ МЕНЮ -->
+        <header class="quantum-header">
+            <nav class="quantum-nav">
+                <div class="nav-logo">
+                    <div class="logo-hologram">
+                        <span class="logo-text">QUANTUM</span>
+                        <span class="logo-glow">NEXUS</span>
+                    </div>
+                    <div class="logo-subtitle">DIGITAL REALITY</div>
+                </div>
+                
+                <div class="nav-main">
+                    <div class="nav-sections">
+                        <a href="#home" class="nav-item active" data-section="home">
+                            <i class="fas fa-home"></i>
+                            <span>ПОРТАЛ</span>
+                        </a>
+                        <a href="#dashboard" class="nav-item" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>ПАНЕЛЬ</span>
+                        </a>
+                        <a href="#network" class="nav-item" data-section="network">
+                            <i class="fas fa-network-wired"></i>
+                            <span>СЕТЬ</span>
+                        </a>
+                        <a href="#lab" class="nav-item" data-section="lab">
+                            <i class="fas fa-flask"></i>
+                            <span>ЛАБОРАТОРИЯ</span>
+                        </a>
+                        <a href="#terminal" class="nav-item" data-section="terminal">
+                            <i class="fas fa-terminal"></i>
+                            <span>ТЕРМИНАЛ</span>
+                        </a>
+                    </div>
+                    
+                    <div class="nav-controls">
+                        <button class="control-btn" id="soundToggle">
+                            <i class="fas fa-volume-up"></i>
+                        </button>
+                        <button class="control-btn" id="themeToggle">
+                            <i class="fas fa-palette"></i>
+                        </button>
+                        <button class="control-btn" id="fullscreenToggle">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <div class="user-avatar">
+                            <img src="https://i.pravatar.cc/40?img=1" alt="User">
+                            <div class="user-status online"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="nav-toggle">
+                    <span class="toggle-line"></span>
+                    <span class="toggle-line"></span>
+                    <span class="toggle-line"></span>
+                </button>
+            </nav>
+            
+            <!-- Информационная панель -->
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="info-label">СИСТЕМНЫЙ СТАТУС</span>
+                    <div class="info-value online">ОНЛАЙН</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ПОЛЬЗОВАТЕЛИ</span>
+                    <div class="info-value">1,247</div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ЗАГРУЗКА ЦП</span>
+                    <div class="info-value">
+                        <div class="cpu-bar">
+                            <div class="cpu-fill" style="width: 42%"></div>
+                        </div>
+                        <span>42%</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">ВРЕМЯ СЕРВЕРА</span>
+                    <div class="info-value" id="serverTime">00:00:00 UTC</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <main class="quantum-content">
+            <!-- Секция 1: Главный портал -->
+            <section id="home" class="portal-section active">
+                <div class="portal-grid">
+                    <div class="portal-hero">
+                        <h1 class="hero-title">
+                            <span class="title-line">ВХОД В</span>
+                            <span class="title-line highlight">ЦИФРОВОЕ ИЗМЕРЕНИЕ</span>
+                        </h1>
+                        <p class="hero-description">
+                            Квантовый интерфейс следующего поколения с нейросетевым управлением, 
+                            голографической визуализацией и адаптивной реальностью.
+                        </p>
+                        
+                        <div class="hero-actions">
+                            <button class="portal-btn primary" id="initiateSystem">
+                                <i class="fas fa-play-circle"></i>
+                                <span>ИНИЦИИРОВАТЬ СИСТЕМУ</span>
+                            </button>
+                            <button class="portal-btn secondary" id="demoMode">
+                                <i class="fas fa-vr-cardboard"></i>
+                                <span>ДЕМО-РЕЖИМ</span>
+                            </button>
+                            <button class="portal-btn outline" id="quickTour">
+                                <i class="fas fa-compass"></i>
+                                <span>ЭКСКУРСИЯ</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="portal-hologram">
+                        <div class="hologram-container">
+                            <div class="hologram-sphere"></div>
+                            <div class="hologram-data">
+                                <div class="data-node" style="--delay: 0s"></div>
+                                <div class="data-node" style="--delay: 0.5s"></div>
+                                <div class="data-node" style="--delay: 1s"></div>
+                                <div class="data-node" style="--delay: 1.5s"></div>
+                                <div class="data-node" style="--delay: 2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Быстрый доступ -->
+                <div class="quick-access">
+                    <h2 class="section-subtitle">БЫСТРЫЙ ДОСТУП</h2>
+                    <div class="access-grid">
+                        <div class="access-card" data-module="analytics">
+                            <div class="access-icon">
+                                <i class="fas fa-chart-network"></i>
+                            </div>
+                            <h3>АНАЛИТИКА</h3>
+                            <p>Реалтайм метрики и визуализация данных</p>
+                            <div class access-status active>ОНЛАЙН</div>
+                        </div>
+                        
+                        <div class="access-card" data-module="security">
+                            <div class="access-icon">
+                                <i class="fas fa-shield-check"></i>
+                            </div>
+                            <h3>БЕЗОПАСНОСТЬ</h3>
+                            <p>Мониторинг угроз и защита системы</p>
+                            <div class="access-status warning">ПРОВЕРКА</div>
+                        </div>
+                        
+                        <div class="access-card" data-module="storage">
+                            <div class="access-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>ХРАНИЛИЩЕ</h3>
+                            <p>Квантовое облако и архивация</p>
+                            <div class="access-status">15.2 TB</div>
+                        </div>
+                        
+                        <div class="access-card" data-module="ai">
+                            <div class="access-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3>НЕЙРОСЕТЬ</h3>
+                            <p>ИИ ассистент и автоматизация</p>
+                            <div class="access-status active">АКТИВЕН</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 2: Панель управления -->
+            <section id="dashboard" class="dashboard-section">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> ЦЕНТР УПРАВЛЕНИЯ</h2>
+                    <div class="dashboard-controls">
+                        <button class="dashboard-btn" id="refreshData">
+                            <i class="fas fa-sync-alt"></i> ОБНОВИТЬ
+                        </button>
+                        <button class="dashboard-btn" id="exportData">
+                            <i class="fas fa-download"></i> ЭКСПОРТ
+                        </button>
+                        <div class="time-range">
+                            <select id="timeSelect">
+                                <option>24 ЧАСА</option>
+                                <option>7 ДНЕЙ</option>
+                                <option>30 ДНЕЙ</option>
+                                <option>ВСЁ ВРЕМЯ</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Виджеты панели -->
+                <div class="widgets-grid">
+                    <!-- Виджет 1: График активности -->
+                    <div class="widget large" data-widget="activity">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-chart-line"></i> АКТИВНОСТЬ СИСТЕМЫ</h3>
+                            <div class="widget-actions">
+                                <button class="widget-action"><i class="fas fa-expand"></i></button>
+                                <button class="widget-action"><i class="fas fa-cog"></i></button>
+                            </div>
+                        </div>
+                        <div class="widget-content">
+                            <canvas id="activityChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Виджет 2: Статус серверов -->
+                    <div class="widget" data-widget="servers">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-server"></i> СТАТУС СЕРВЕРОВ</h3>
+                        </div>
+                        <div class="widget-content">
+                            <div class="server-list">
+                                <div class="server-item online">
+                                    <div class="server-info">
+                                        <div class="server-name">ALPHA-CORE</div>
+                                        <div class="server-spec">12 ядер | 64GB RAM</div>
+                                    </div>
+                                    <div class="server-stats">
+                                        <div class="server-load">42%</div>
+                                        <div class="server-status-indicator"></div>
+                                    </div>
+                                </div>
+                                <div class="server-item online">
+                                    <div class="server-info">
+                                        <div class="server-name">BETA-NODE</div>
+                                        <div class="server-spec">8 ядер | 32GB RAM</div>
+                                    </div>
+                                    <div class="server-stats">
+                                        <div class="server-load">28%</div>
+                                        <div class="server-status-indicator"></div>
+                                    </div>
+                                </div>
+                                <div class="server-item warning">
+                                    <div class="server-info">
+                                        <div class="server-name">GAMMA-CLUSTER</div>
+                                        <div class="server-spec">16 ядер | 128GB RAM</div>
+                                    </div>
+                                    <div class="server-stats">
+                                        <div class="server-load">78%</div>
+                                        <div class="server-status-indicator"></div>
+                                    </div>
+                                </div>
+                                <div class="server-item offline">
+                                    <div class="server-info">
+                                        <div class="server-name">DELTA-STORAGE</div>
+                                        <div class="server-spec">- | 2PB SSD</div>
+                                    </div>
+                                    <div class="server-stats">
+                                        <div class="server-load">0%</div>
+                                        <div class="server-status-indicator"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Виджет 3: Уведомления -->
+                    <div class="widget" data-widget="notifications">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-bell"></i> УВЕДОМЛЕНИЯ</h3>
+                            <span class="notification-count">3</span>
+                        </div>
+                        <div class="widget-content">
+                            <div class="notification-list">
+                                <div class="notification-item critical">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">ВЫСОКАЯ НАГРУЗКА</div>
+                                        <div class="notification-text">Сервер Gamma превысил 75%</div>
+                                        <div class="notification-time">2 мин назад</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item warning">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-shield-exclamation"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">ПРОВЕРКА БЕЗОПАСНОСТИ</div>
+                                        <div class="notification-text">Требуется обновление защиты</div>
+                                        <div class="notification-time">15 мин назад</div>
+                                    </div>
+                                </div>
+                                <div class="notification-item info">
+                                    <div class="notification-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="notification-content">
+                                        <div class="notification-title">ОБНОВЛЕНИЕ СИСТЕМЫ</div>
+                                        <div class="notification-text">Доступно обновление v2.4.1</div>
+                                        <div class="notification-time">1 час назад</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Виджет 4: Мониторинг сети -->
+                    <div class="widget large" data-widget="network">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-wifi"></i> МОНИТОРИНГ СЕТИ</h3>
+                        </div>
+                        <div class="widget-content">
+                            <div class="network-visualization">
+                                <div class="network-node main" data-node="core">
+                                    <i class="fas fa-server"></i>
+                                    <span>ЦЕНТР</span>
+                                </div>
+                                <div class="network-node" data-node="node1">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>УЗЕЛ 1</span>
+                                </div>
+                                <div class="network-node" data-node="node2">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>УЗЕЛ 2</span>
+                                </div>
+                                <div class="network-node" data-node="node3">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>УЗЕЛ 3</span>
+                                </div>
+                                <div class="network-node" data-node="storage">
+                                    <i class="fas fa-database"></i>
+                                    <span>ХРАНИЛИЩЕ</span>
+                                </div>
+                                
+                                <!-- Соединения -->
+                                <div class="network-connection" data-from="core" data-to="node1"></div>
+                                <div class="network-connection" data-from="core" data-to="node2"></div>
+                                <div class="network-connection" data-from="core" data-to="node3"></div>
+                                <div class="network-connection" data-from="core" data-to="storage"></div>
+                            </div>
+                            <div class="network-stats">
+                                <div class="network-stat">
+                                    <div class="stat-label">СКОРОСТЬ</div>
+                                    <div class="stat-value">1.2 GB/s</div>
+                                </div>
+                                <div class="network-stat">
+                                    <div class="stat-label">ЗАДЕРЖКА</div>
+                                    <div class="stat-value">12ms</div>
+                                </div>
+                                <div class="network-stat">
+                                    <div class="stat-label">ТРАФИК</div>
+                                    <div class="stat-value">4.7 TB</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Виджет 5: Ресурсы -->
+                    <div class="widget" data-widget="resources">
+                        <div class="widget-header">
+                            <h3><i class="fas fa-microchip"></i> РЕСУРСЫ</h3>
+                        </div>
+                        <div class="widget-content">
+                            <div class="resource-meter">
+                                <div class="resource-item">
+                                    <div class="resource-label">ЦП</div>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 65%"></div>
+                                    </div>
+                                    <div class="resource-value">65%</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-label">ОЗУ</div>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 42%"></div>
+                                    </div>
+                                    <div class="resource-value">42%</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-label">ХРАНЕНИЕ</div>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 78%"></div>
+                                    </div>
+                                    <div class="resource-value">78%</div>
+                                </div>
+                                <div class="resource-item">
+                                    <div class="resource-label">СЕТЬ</div>
+                                    <div class="resource-bar">
+                                        <div class="resource-fill" style="width: 34%"></div>
+                                    </div>
+                                    <div class="resource-value">34%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 3: Сетевая визуализация -->
+            <section id="network" class="network-section">
+                <div class="network-header">
+                    <h2><i class="fas fa-project-diagram"></i> 3D СЕТЕВАЯ КАРТА</h2>
+                    <div class="network-tools">
+                        <button class="tool-btn" id="autoArrange">
+                            <i class="fas fa-sitemap"></i> АВТОМАТИЗИРОВАТЬ
+                        </button>
+                        <button class="tool-btn" id="addNode">
+                            <i class="fas fa-plus-circle"></i> ДОБАВИТЬ УЗЕЛ
+                        </button>
+                        <button class="tool-btn" id="scanNetwork">
+                            <i class="fas fa-search"></i> СКАНИРОВАТЬ
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="network-container">
+                    <canvas id="network3d"></canvas>
+                    <div class="network-info">
+                        <div class="network-details">
+                            <h3>ВЫБРАННЫЙ УЗЕЛ</h3>
+                            <div class="detail-item">
+                                <span>ИДЕНТИФИКАТОР:</span>
+                                <span class="detail-value">NX-ALPHA-01</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>СТАТУС:</span>
+                                <span class="detail-value online">ОНЛАЙН</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>АДРЕС:</span>
+                                <span class="detail-value">192.168.1.101</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>НАГРУЗКА:</span>
+                                <span class="detail-value">34%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>СОЕДИНЕНИЯ:</span>
+                                <span class="detail-value">8 активных</span>
+                            </div>
+                        </div>
+                        
+                        <div class="network-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-cogs"></i> НАСТРОЙКИ
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-chart-bar"></i> МЕТРИКИ
+                            </button>
+                            <button class="action-btn warning">
+                                <i class="fas fa-power-off"></i> ПЕРЕЗАГРУЗИТЬ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="network-log">
+                    <h3><i class="fas fa-history"></i> ЛОГ СЕТЕВЫХ СОБЫТИЙ</h3>
+                    <div class="log-container">
+                        <div class="log-entry">
+                            <span class="log-time">[12:34:21]</span>
+                            <span class="log-message">Узел BETA-NODE подключен к сети</span>
+                            <span class="log-status success">УСПЕХ</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:33:45]</span>
+                            <span class="log-message">Обнаружено новое устройство в подсети</span>
+                            <span class="log-status info">ИНФО</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:32:10]</span>
+                            <span class="log-message">Проверка безопасности завершена</span>
+                            <span class="log-status success">УСПЕХ</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">[12:30:55]</span>
+                            <span class="log-message">Обновление маршрутизатора применено</span>
+                            <span class="log-status warning">ПРЕДУПРЕЖДЕНИЕ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 4: Лаборатория -->
+            <section id="lab" class="lab-section">
+                <div class="lab-header">
+                    <h2><i class="fas fa-flask"></i> КВАНТОВАЯ ЛАБОРАТОРИЯ</h2>
+                    <div class="lab-controls">
+                        <div class="control-group">
+                            <label for="experimentSelect">ЭКСПЕРИМЕНТ:</label>
+                            <select id="experimentSelect">
+                                <option>Голографическая проекция</option>
+                                <option>Нейросетевое обучение</option>
+                                <option>Квантовая симуляция</option>
+                                <option>Генерация частиц</option>
+                            </select>
+                        </div>
+                        <button class="lab-btn" id="runExperiment">
+                            <i class="fas fa-play"></i> ЗАПУСТИТЬ
+                        </button>
+                        <button class="lab-btn secondary" id="resetLab">
+                            <i class="fas fa-redo"></i> СБРОС
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="lab-container">
+                    <!-- Левая панель: Контролы -->
+                    <div class="lab-control-panel">
+                        <h3><i class="fas fa-sliders-h"></i> ПАРАМЕТРЫ</h3>
+                        
+                        <div class="control-item">
+                            <label>ЭНЕРГИЯ</label>
+                            <input type="range" id="energySlider" min="0" max="100" value="50">
+                            <span id="energyValue">50%</span>
+                        </div>
+                        
+                        <div class="control-item">
+                            <label>СТАБИЛЬНОСТЬ</label>
+                            <input type="range" id="stabilitySlider" min="0" max="100" value="75">
+                            <span id="stabilityValue">75%</span>
+                        </div>
+                        
+                        <div class="control-item">
+                            <label>ЧАСТОТА</label>
+                            <input type="range" id="frequencySlider" min="1" max="100" value="42">
+                            <span id="frequencyValue">42 Гц</span>
+                        </div>
+                        
+                        <div class="control-toggle">
+                            <label>
+                                <input type="checkbox" id="quantumEntanglement">
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">КВАНТОВАЯ ЗАПУТАННОСТЬ</span>
+                            </label>
+                        </div>
+                        
+                        <div class="control-toggle">
+                            <label>
+                                <input type="checkbox" id="aiAssistance" checked>
+                                <span class="toggle-slider"></span>
+                                <span class="toggle-label">ИИ АССИСТЕНТ</span>
+                            </label>
+                        </div>
+                        
+                        <div class="lab-status">
+                            <h4>СТАТУС СИСТЕМЫ</h4>
+                            <div class="status-grid">
+                                <div class="status-item ready">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>ГОТОВНОСТЬ</span>
+                                </div>
+                                <div class="status-item stable">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>СТАБИЛЬНОСТЬ</span>
+                                </div>
+                                <div class="status-item power">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>ЭНЕРГИЯ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Центральная панель: Визуализация -->
+                    <div class="lab-visualization">
+                        <div class="quantum-field" id="quantumField">
+                            <div class="particle" style="--x: 20%; --y: 30%; --size: 1;"></div>
+                            <div class="particle" style="--x: 50%; --y: 60%; --size: 1.5;"></div>
+                            <div class="particle" style="--x: 70%; --y: 40%; --size: 0.8;"></div>
+                            <div class="particle" style="--x: 40%; --y: 20%; --size: 1.2;"></div>
+                            <div class="particle" style="--x: 80%; --y: 70%; --size: 0.9;"></div>
+                            <div class="wave" style="--delay: 0s"></div>
+                            <div class="wave" style="--delay: 1s"></div>
+                            <div class="wave" style="--delay: 2s"></div>
+                        </div>
+                        
+                        <div class="visualization-controls">
+                            <button class="vis-btn" id="addParticle">
+                                <i class="fas fa-plus"></i> ЧАСТИЦА
+                            </button>
+                            <button class="vis-btn" id="createWave">
+                                <i class="fas fa-water"></i> ВОЛНА
+                            </button>
+                            <button class="vis-btn" id="clearField">
+                                <i class="fas fa-trash"></i> ОЧИСТИТЬ
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Правая панель: Данные -->
+                    <div class="lab-data-panel">
+                        <h3><i class="fas fa-chart-area"></i> ПОКАЗАНИЯ</h3>
+                        
+                        <div class="data-display">
+                            <div class="data-item">
+                                <div class="data-label">ТЕМПЕРАТУРА</div>
+                                <div class="data-value">298.7 <span class="data-unit">K</span></div>
+                            </div>
+                            <div class="data-item">
+                                <div class="data-label">ДАВЛЕНИЕ</div>
+                                <div class="data-value">1.013 <span class="data-unit">атм</span></div>
+                            </div>
+                            <div class="data-item">
+                                <div class="data-label">ЭНТРОПИЯ</div>
+                                <div class="data-value">0.452 <span class="data-unit">J/K</span></div>
+                            </div>
+                            <div class="data-item">
+                                <div class="data-label">КОГЕРЕНТНОСТЬ</div>
+                                <div class="data-value">87.3%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="data-chart">
+                            <canvas id="labChart"></canvas>
+                        </div>
+                        
+                        <div class="experiment-log">
+                            <h4>ЛОГ ЭКСПЕРИМЕНТА</h4>
+                            <div class="log-content">
+                                <div class="log-item">[12:35] Система инициализирована</div>
+                                <div class="log-item">[12:36] Калибровка завершена</div>
+                                <div class="log-item">[12:37] Параметры установлены</div>
+                                <div class="log-item">[12:38] Готов к запуску</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция 5: Терминал -->
+            <section id="terminal" class="terminal-section">
+                <div class="terminal-header">
+                    <h2><i class="fas fa-terminal"></i> КВАНТОВЫЙ ТЕРМИНАЛ</h2>
+                    <div class="terminal-tabs">
+                        <button class="tab-btn active" data-tab="console">КОНСОЛЬ</button>
+                        <button class="tab-btn" data-tab="scripts">СКРИПТЫ</button>
+                        <button class="tab-btn" data-tab="history">ИСТОРИЯ</button>
+                        <button class="tab-btn" data-tab="api">API</button>
+                    </div>
+                </div>
+                
+                <div class="terminal-container">
+                    <!-- Консоль -->
+                    <div class="terminal-console active" id="consoleTab">
+                        <div class="console-output" id="consoleOutput">
+                            <div class="output-line system">
+                                <span class="prompt">quantum@nexus:~$</span>
+                                <span class="command">system status --full</span>
+                            </div>
+                            <div class="output-line response">
+                                <div class="response-line">Система: Quantum Nexus v2.4.1</div>
+                                <div class="response-line">Статус: <span class="success">ОНЛАЙН</span></div>
+                                <div class="response-line">Пользователи: 1,247 активных</div>
+                                <div class="response-line">Загрузка: CPU 42% | RAM 58% | NET 34%</div>
+                                <div class="response-line">Время работы: 14д 7ч 32м</div>
+                            </div>
+                            <div class="output-line system">
+                                <span class="prompt">quantum@nexus:~$</span>
+                                <span class="command">network scan --subnet 192.168.1.0/24</span>
+                            </div>
+                            <div class="output-line response">
+                                <div class="response-line">Сканирование подсети...</div>
+                                <div class="response-line">Найдено устройств: 24</div>
+                                <div class="response-line">Активные узлы: 18</div>
+                                <div class="response-line">Сканирование завершено за 2.4s</div>
+                            </div>
+                            <div class="output-line system">
+                                <span class="prompt">quantum@nexus:~$</span>
+                                <span class="command" id="currentCommand"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="console-input">
+                            <span class="input-prompt">quantum@nexus:~$</span>
+                            <input type="text" id="terminalInput" 
+                                   placeholder="Введите команду (help для справки)" 
+                                   autocomplete="off"
+                                   autofocus>
+                            <button class="send-btn" id="sendCommand">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Скрипты -->
+                    <div class="terminal-scripts" id="scriptsTab">
+                        <div class="scripts-sidebar">
+                            <h3>СКРИПТЫ</h3>
+                            <div class="script-list">
+                                <div class="script-item active">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>system_backup.js</span>
+                                </div>
+                                <div class="script-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>network_scan.py</span>
+                                </div>
+                                <div class="script-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>data_analyze.rs</span>
+                                </div>
+                                <div class="script-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>security_check.sh</span>
+                                </div>
+                                <div class="script-item">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>quantum_sim.go</span>
+                                </div>
+                            </div>
+                            <button class="new-script-btn">
+                                <i class="fas fa-plus"></i> НОВЫЙ СКРИПТ
+                            </button>
+                        </div>
+                        
+                        <div class="script-editor">
+                            <div class="editor-header">
+                                <span class="script-name">system_backup.js</span>
+                                <div class="editor-actions">
+                                    <button class="editor-btn">
+                                        <i class="fas fa-play"></i> ЗАПУСТИТЬ
+                                    </button>
+                                    <button class="editor-btn">
+                                        <i class="fas fa-save"></i> СОХРАНИТЬ
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="code-editor">
+                                <pre><code class="javascript">
+// Автоматическое резервное копирование системы
+const backupSystem = async () => {
+    console.log("🚀 Инициирование резервного копирования...");
+    
+    try {
+        // Проверка доступности хранилища
+        const storageStatus = await checkStorage();
+        if (!storageStatus.available) {
+            throw new Error("Хранилище недоступно");
+        }
+        
+        // Создание точки восстановления
+        const restorePoint = await createRestorePoint({
+            name: `backup_${Date.now()}`,
+            include: ['config', 'data', 'logs'],
+            compression: 'quantum'
+        });
+        
+        // Шифрование резервной копии
+        const encryptedBackup = await encryptBackup(
+            restorePoint, 
+            process.env.BACKUP_KEY
+        );
+        
+        // Загрузка в облако
+        const uploadResult = await uploadToCloud(
+            encryptedBackup,
+            'quantum-storage'
+        );
+        
+        console.log(`✅ Резервная копия создана: ${uploadResult.id}`);
+        console.log(`📁 Размер: ${formatBytes(uploadResult.size)}`);
+        console.log(`🔐 Шифрование: AES-256-GCM`);
+        
+        return uploadResult;
+        
+    } catch (error) {
+        console.error(`❌ Ошибка резервного копирования: ${error.message}`);
+        notifyAdmins('BACKUP_FAILED', error);
+        throw error;
+    }
+};
+
+// Запуск по расписанию
+scheduleTask('0 2 * * *', backupSystem); // Каждый день в 2:00
+                                </code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="terminal-help">
+                    <h3><i class="fas fa-question-circle"></i> ДОСТУПНЫЕ КОМАНДЫ</h3>
+                    <div class="help-grid">
+                        <div class="help-item">
+                            <span class="help-command">help</span>
+                            <span class="help-desc">Показать справку по командам</span>
+                        </div>
+                        <div class="help-item">
+                            <span class="help-command">system [status|restart|update]</span>
+                            <span class="help-desc">Управление системой</span>
+                        </div>
+                        <div class="help-item">
+                            <span class="help-command">network [scan|ping|traceroute]</span>
+                            <span class="help-desc">Сетевые утилиты</span>
+                        </div>
+                        <div class="help-item">
+                            <span class="help-command">lab [start|stop|monitor]</span>
+                            <span class="help-desc">Управление лабораторией</span>
+                        </div>
+                        <div class="help-item">
+                            <span class="help-command">clear</span>
+                            <span class="help-desc">Очистить терминал</span>
+                        </div>
+                        <div class="help-item">
+                            <span class="help-command">neofetch</span>
+                            <span class="help-desc">Информация о системе</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Сайдбар -->
+        <aside class="quantum-sidebar">
+            <div class="sidebar-widget clock-widget">
+                <h4><i class="fas fa-clock"></i> КВАНТОВЫЕ ЧАСЫ</h4>
+                <div class="digital-clock" id="quantumClock">
+                    <div class="time-display">00:00:00.000</div>
+                    <div class="date-display">01 ЯНВ 2024</div>
+                </div>
+                <div class="timezone">MSK | UTC+3</div>
+            </div>
+            
+            <div class="sidebar-widget weather-widget">
+                <h4><i class="fas fa-satellite"></i> ПОГОДА СИСТЕМЫ</h4>
+                <div class="weather-data">
+                    <div class="weather-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <div class="weather-info">
+                        <div class="weather-temp">24.7°C</div>
+                        <div class="weather-desc">Оптимальные условия</div>
+                    </div>
+                </div>
+                <div class="weather-stats">
+                    <div class="weather-stat">
+                        <span>ВЛАЖНОСТЬ</span>
+                        <span>42%</span>
+                    </div>
+                    <div class="weather-stat">
+                        <span>ДАВЛЕНИЕ</span>
+                        <span>762 mmHg</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-widget quick-stats">
+                <h4><i class="fas fa-chart-pie"></i> СТАТИСТИКА</h4>
+                <div class="stats-grid">
+                    <div class="stat-circle" data-stat="users">
+                        <div class="circle-progress" style="--progress: 75;"></div>
+                        <div class="stat-value">1.2K</div>
+                        <div class="stat-label">ПОЛЬЗОВАТЕЛИ</div>
+                    </div>
+                    <div class="stat-circle" data-stat="data">
+                        <div class="circle-progress" style="--progress: 42;"></div>
+                        <div class="stat-value">15.2T</div>
+                        <div class="stat-label">ДАННЫЕ</div>
+                    </div>
+                    <div class="stat-circle" data-stat="uptime">
+                        <div class="circle-progress" style="--progress: 99;"></div>
+                        <div class="stat-value">99.9%</div>
+                        <div class="stat-label">АПТАЙМ</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-widget ai-assistant">
+                <h4><i class="fas fa-robot"></i> ИИ АССИСТЕНТ</h4>
+                <div class="ai-status online">
+                    <div class="ai-avatar">
+                        <div class="ai-glow"></div>
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="ai-info">
+                        <div class="ai-name">QUANTUM AI</div>
+                        <div class="ai-desc">Готов помочь</div>
+                    </div>
+                </div>
+                <div class="ai-message">
+                    "Система работает оптимально. Рекомендую проверить обновления безопасности."
+                </div>
+                <button class="ai-btn" id="askAI">
+                    <i class="fas fa-comment"></i> ЗАДАТЬ ВОПРОС
+                </button>
+            </div>
+        </aside>
+
+        <!-- Футер -->
+        <footer class="quantum-footer">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h5>QUANTUM NEXUS</h5>
+                    <p>Футуристичный веб-интерфейс следующего поколения</p>
+                    <div class="footer-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>МОДУЛИ</h5>
+                    <ul>
+                        <li><a href="#">Аналитика</a></li>
+                        <li><a href="#">Безопасность</a></li>
+                        <li><a href="#">Хранилище</a></li>
+                        <li><a href="#">Лаборатория</a></li>
+                        <li><a href="#">Терминал</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>РЕСУРСЫ</h5>
+                    <ul>
+                        <li><a href="#">Документация</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Примеры кода</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a href="#">Поддержка</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h5>КОНТАКТЫ</h5>
+                    <div class="contact-info">
+                        <p><i class="fas fa-envelope"></i> support@quantum-nexus.ru</p>
+                        <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Москва, Цифровая долина</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    &copy; 2024 Quantum Nexus. Все права защищены.
+                    <span class="version">v2.4.1 | Build #4281</span>
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия использования</a>
+                    <a href="#">Лицензия</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальные окна -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cogs"></i> НАСТРОЙКИ СИСТЕМЫ</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab active" data-tab="general">Общие</button>
+                    <button class="settings-tab" data-tab="appearance">Внешний вид</button>
+                    <button class="settings-tab" data-tab="notifications">Уведомления</button>
+                    <button class="settings-tab" data-tab="security">Безопасность</button>
+                </div>
+                
+                <div class="settings-content">
+                    <div class="settings-panel active" id="generalTab">
+                        <div class="setting-item">
+                            <label>Язык интерфейса</label>
+                            <select>
+                                <option>Русский</option>
+                                <option>English</option>
+                                <option>中文</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Часовой пояс</label>
+                            <select>
+                                <option>Москва (UTC+3)</option>
+                                <option>Лондон (UTC+0)</option>
+                                <option>Нью-Йорк (UTC-5)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Единицы измерения</label>
+                            <select>
+                                <option>Метрические</option>
+                                <option>Имперские</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary">ОТМЕНА</button>
+                <button class="modal-btn primary">СОХРАНИТЬ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div class="notification-center" id="notificationCenter">
+        <div class="notification-header">
+            <h4>УВЕДОМЛЕНИЯ</h4>
+            <button class="clear-notifications">ОЧИСТИТЬ ВСЕ</button>
+        </div>
+        <div class="notification-list">
+            <!-- Уведомления добавляются динамически -->
+        </div>
+    </div>
+
+    <!-- Скрипты -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="djh.js"></script>
+</body>
+</html>
